@@ -64,7 +64,7 @@ jobs:
           cd ~/work
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch twrp_${{ github.event.inputs.codename }}-eng
+          lunch twrp_${{ github.event.inputs.codename }}-eng || lunch twrp_${{ github.event.inputs.codename }}-ap2a-eng || lunch twrp_${{ github.event.inputs.codename }}-trunk_staging-eng
           mka -j$(nproc --all) ${{ github.event.inputs.build_target }}
 
       - name: Upload Artifact
