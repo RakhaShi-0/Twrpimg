@@ -65,7 +65,7 @@ jobs:
           git clone --depth=1 -b ${{ github.event.inputs.dt_branch }} ${{ github.event.inputs.dt_repo }} ~/work/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}
           [ ! -f ~/work/build/make/target/product/gsi_keys.mk ] && sed -i "/gsi_keys.mk/d" ~/work/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}/*.mk || true
           sed -i "/BOARD_BUILD_SYSTEM_ROOT_IMAGE/d" ~/work/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}/BoardConfig.mk || true
-          grep -rl "-ndk_platform" ~/work/bootable/recovery/ ~/work/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}/ 2>/dev/null | xargs -r sed -i "s/-ndk_platform/-ndk/g" || true
+          grep -rl "android.security.apc-ndk_platform" ~/work/bootable/ ~/work/system/ ~/work/vendor/ ~/work/device/ 2>/dev/null | xargs -r sed -i "s/android.security.apc-ndk_platform/android.security.apc-ndk/g" || true
 
       - name: Compile
         run: |
