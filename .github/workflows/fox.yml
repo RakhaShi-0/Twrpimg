@@ -70,8 +70,10 @@ jobs:
           export FOX_AB_DEVICE=1
           export OF_MAINTAINER="RK"
           export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
+          set +e
           source build/envsetup.sh
           lunch twrp_${{ github.event.inputs.codename }}-eng
+          set -e
           mka -j$(nproc --all) ${{ github.event.inputs.build_target }}
 
       - name: Upload Artifact
