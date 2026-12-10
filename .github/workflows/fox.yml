@@ -62,6 +62,8 @@ jobs:
       - name: Clone Tree
         run: |
           git clone --depth=1 -b ${{ github.event.inputs.dt_branch }} ${{ github.event.inputs.dt_repo }} ~/fox/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}
+          [ ! -f ~/fox/build/make/target/product/gsi_keys.mk ] && sed -i "/gsi_keys.mk/d" ~/fox/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}/*.mk || true
+          sed -i "/BOARD_BUILD_SYSTEM_ROOT_IMAGE/d" ~/fox/device/${{ github.event.inputs.brand }}/${{ github.event.inputs.codename }}/BoardConfig.mk || true
 
       - name: Compile
         run: |
@@ -72,7 +74,7 @@ jobs:
           export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
           set +e
           source build/envsetup.sh
-          lunch twrp_${{ github.event.inputs.codename }}-eng
+          lunch twrp_${{ github.event.inputs.codename }}-eng || lunch twrp_${{ github.event.inputs.codename }}-bp2a-eng || lunch twrp_${{ github.event.inputs.codename }}-bp1a-eng || lunch twrp_${{ github.event.inputs.codename }}-ap4a-eng || lunch twrp_${{ github.event.inputs.codename }}-ap2a-eng || lunch twrp_${{ github.event.inputs.codename }}-trunk_staging-eng
           set -e
           mka -j$(nproc --all) ${{ github.event.inputs.build_target }}
 
